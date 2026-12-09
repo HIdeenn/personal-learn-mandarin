@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KKID AMC 1.0 — Cheat Sheet Mandarin</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            min-height: 300px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            perspective: 1000px;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+        }
+
+        .card-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 12px;
+        }
+
+        .card-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 16px;
+            line-height: 1.4;
+        }
+
+        .card-content {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            flex: 1;
+        }
+
+        .content-item {
+            padding: 12px;
+            background: #f5f7ff;
+            border-left: 4px solid #667eea;
+            border-radius: 4px;
+        }
+
+        .content-item.answer {
+            border-left-color: #48bb78;
+        }
+
+        .content-item.example {
+            border-left-color: #ed8936;
+        }
+
+        .content-label {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #667eea;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 4px;
+        }
+
+        .content-item.answer .content-label {
+            color: #48bb78;
+        }
+
+        .content-item.example .content-label {
+            color: #ed8936;
+        }
+
+        .pinyin {
+            font-size: 0.95rem;
+            color: #764ba2;
+            font-weight: 500;
+            margin: 4px 0;
+        }
+
+        .hanzi {
+            font-size: 1.2rem;
+            color: #333;
+            font-weight: 600;
+            margin: 4px 0;
+        }
+
+        .translation {
+            font-size: 0.95rem;
+            color: #666;
+            font-style: italic;
+        }
+
+        .pronunciation {
+            font-size: 0.85rem;
+            color: #999;
+            margin-top: 8px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .flip-hint {
+            font-size: 0.8rem;
+            color: #bbb;
+            margin-top: 12px;
+            text-align: center;
+            font-style: italic;
+        }
+
+        .song-section {
+            background: white;
+            border-radius: 12px;
+            padding: 32px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            margin-bottom: 40px;
+        }
+
+        .song-title {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #667eea;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+
+        .song-artist {
+            font-size: 1rem;
+            color: #666;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .lyric-line {
+            margin-bottom: 20px;
+            padding: 16px;
+            background: #f5f7ff;
+            border-radius: 8px;
+        }
+
+        .lyric-pinyin {
+            font-size: 1.1rem;
+            color: #764ba2;
+            font-weight: 500;
+            margin-bottom: 6px;
+        }
+
+        .lyric-hanzi {
+            font-size: 1.3rem;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .lyric-pronunciation {
+            font-size: 0.9rem;
+            color: #999;
+            font-family: 'Courier New', monospace;
+            margin-bottom: 8px;
+        }
+
+        .lyric-translation {
+            font-size: 0.95rem;
+            color: #666;
+            font-style: italic;
+        }
+
+        .footer {
+            text-align: center;
+            color: white;
+            font-size: 0.95rem;
+            opacity: 0.8;
+            padding: 20px;
+        }
+
+        .controls {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background: white;
+            color: #667eea;
+        }
+
+        .btn-primary:hover {
+            background: #f0f0f0;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8rem;
+            }
+
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .song-section {
+                padding: 20px;
+            }
+        }
+
+        .print-btn {
+            margin-top: 20px;
+        }
+
+        @media print {
+            body {
+                background: white;
+            }
+
+            .controls, .flip-hint, .print-btn {
+                display: none;
+            }
+
+            .card, .song-section {
+                page-break-inside: avoid;
+                box-shadow: none;
+                border: 1px solid #ddd;
+                margin-bottom: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🗣️ KKID AMC 1.0</h1>
+            <p>Cheat Sheet Mandarin — Percakapan Sehari-hari</p>
+        </div>
+
+        <div class="controls">
+            <button class="btn btn-primary" onclick="shuffleCards()">🔀 Acak Kartu</button>
+            <button class="btn btn-primary" onclick="window.print()">🖨️ Print</button>
+            <button class="btn btn-secondary" onclick="toggleAllFlip()">🔄 Flip Semua</button>
+        </div>
+
+        <div class="song-section" style="margin-bottom:20px">
+            <div class="song-title" style="font-size:1.3rem">Panduan Cara Baca</div>
+            <p style="text-align:center;color:#666;font-size:.9rem;margin-bottom:16px">Ejaan gaya instruktur (mirip Wade-Giles). Pinyin tetap ejaan resmi internasional.</p>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;font-size:.9rem">
+                <div class="lyric-line" style="margin:0;padding:10px">b to p (bu to pu)</div>
+                <div class="lyric-line" style="margin:0;padding:10px">d to t (dou to tou)</div>
+                <div class="lyric-line" style="margin:0;padding:10px">g to k (ge to ke)</div>
+                <div class="lyric-line" style="margin:0;padding:10px">p/t/k jadi ph/th/kh (hembus)</div>
+                <div class="lyric-line" style="margin:0;padding:10px">z, zh, j to c / ci</div>
+                <div class="lyric-line" style="margin:0;padding:10px">x to s, q to ch</div>
+                <div class="lyric-line" style="margin:0;padding:10px">-ui to -uei (hui to huei)</div>
+                <div class="lyric-line" style="margin:0;padding:10px">-ian to -ien (dian to tien)</div>
+                <div class="lyric-line" style="margin:0;padding:10px">-ong to -ung (dong to tung)</div>
+                <div class="lyric-line" style="margin:0;padding:10px">yu to u (yu to u)</div>
+            </div>
+        </div>
+
+        <div class="cards-grid">
+            <!-- Card 1 -->
+            <div class="card" onclick="flipCard(this)">
+                <div>
+                    <div class="card-number">1️⃣</div>
+                    <div class="card-title">Balas "Apa Kabar?"</div>
+                    <div class="card-content">
+                        <div class="content-item">
+                            <div class="content-label">🗣️ Pertanyaan</div>
+                            <div class="hanzi">你好吗？</div>
+                            <div class="pinyin">Nǐ hǎo ma?</div>
+                            <div class="translation">Apa kabar?</div>
+                            <div class="pronunciation">Baca: Ni hao ma?</div>
+                        </div>
+                        <div class="content-item answer">
+                            <div class="content-label">✅ Jawaban Biasa</div>
+                            <div class="hanzi">我很好。</div>
+                            <div class="pinyin">Wǒ hěn hǎo.</div>
+                            <div class="translation">Saya baik.</div>
+                            <div class="pronunciation">Baca: Wo hen hao.</div>
+                        </div>
+                        <div class="content-item example">
+                            <div class="content-label">🔥 Jawaban Keren</div>
+                            <div class="hanzi">好，很好，非常好！</div>
+                            <div class="pinyin">Hǎo, hěn hǎo, fēicháng hǎo!</div>
+                            <div class="translation">Baik, sangat baik, luar biasa!</div>
+                            <div class="pronunciation">Baca: Hao, hen hao, fei-chang hao!</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-hint">👆 Klik untuk flip</div>
+            </div>
+
+            <!-- Card 2 -->
+            <div class="card" onclick="flipCard(this)">
+                <div>
+                    <div class="card-number">2️⃣</div>
+                    <div class="card-title">Terima Kasih</div>
+                    <div class="card-content">
+                        <div class="content-item">
+                            <div class="content-label">🗣️ Ucapan</div>
+                            <div class="hanzi">非常谢谢你！</div>
+                            <div class="pinyin">Fēicháng xièxie nǐ!</div>
+                            <div class="translation">Terima kasih banyak!</div>
+                            <div class="pronunciation">Baca: Fei-chang sie-sie ni!</div>
+                        </div>
+                        <div class="content-item answer">
+                            <div class="content-label">✅ Respon Standar</div>
+                            <div class="hanzi">不客气。</div>
+                            <div class="pinyin">Bú kèqì.</div>
+                            <div class="translation">Sama-sama.</div>
+                            <div class="pronunciation">Baca: Pu khe-chi.</div>
+                        </div>
+                        <div class="content-item example">
+                            <div class="content-label">🔥 Respon Formal</div>
+                            <div class="hanzi">我的荣幸。</div>
+                            <div class="pinyin">Wǒ de róngxìng.</div>
+                            <div class="translation">Dengan senang hati.</div>
+                            <div class="pronunciation">Baca: Wo te rung-sing.</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-hint">👆 Klik untuk flip</div>
+            </div>
+
+            <!-- Card 3 -->
+            <div class="card" onclick="flipCard(this)">
+                <div>
+                    <div class="card-number">3️⃣</div>
+                    <div class="card-title">Memenangkan Hati</div>
+                    <div class="card-content">
+                        <div class="content-item">
+                            <div class="content-label">👱‍♀️ Pujian Langsung</div>
+                            <div class="hanzi">美女 / 帅哥</div>
+                            <div class="pinyin">Měinǚ / shuàigē</div>
+                            <div class="translation">Cantik / Ganteng</div>
+                            <div class="pronunciation">Baca: Mei-nü / shuai-ke</div>
+                        </div>
+                        <div class="content-item example">
+                            <div class="content-label">💼 Pujian ke Bos</div>
+                            <div class="hanzi">老板，你今天很好看。</div>
+                            <div class="pinyin">Lǎobǎn, nǐ jīntiān hěn hǎokàn.</div>
+                            <div class="translation">Bos, kamu kelihatan bagus hari ini.</div>
+                            <div class="pronunciation">Baca: Lao-pan, ni cin-thien hen hao-khan.</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-hint">👆 Klik untuk flip</div>
+            </div>
+
+            <!-- Card 4 -->
+            <div class="card" onclick="flipCard(this)">
+                <div>
+                    <div class="card-number">4️⃣</div>
+                    <div class="card-title">Saat Dipuji</div>
+                    <div class="card-content">
+                        <div class="content-item answer">
+                            <div class="content-label">✅ Respon Sederhana</div>
+                            <div class="hanzi">谢谢你！</div>
+                            <div class="pinyin">Xièxie nǐ!</div>
+                            <div class="translation">Terima kasih!</div>
+                            <div class="pronunciation">Baca: Sie-sie ni!</div>
+                        </div>
+                        <div class="content-item">
+                            <div class="content-label">🙈 Respon Rendah Hati</div>
+                            <div class="hanzi">哪里哪里</div>
+                            <div class="pinyin">Nǎlǐ nǎlǐ.</div>
+                            <div class="translation">Mana ada, biasa aja.</div>
+                            <div class="pronunciation">Baca: Na-li na-li.</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-hint">👆 Klik untuk flip</div>
+            </div>
+
+            <!-- Card 5 -->
+            <div class="card" onclick="flipCard(this)">
+                <div>
+                    <div class="card-number">5️⃣</div>
+                    <div class="card-title">Ajak Makan</div>
+                    <div class="card-content">
+                        <div class="content-item">
+                            <div class="content-label">🗣️ Ajakan</div>
+                            <div class="hanzi">走，我们去吃饭！</div>
+                            <div class="pinyin">Zǒu, wǒmen qù chīfàn!</div>
+                            <div class="translation">Ayo, kita pergi makan!</div>
+                            <div class="pronunciation">Baca: Cou, wo-men chü chy-fan!</div>
+                        </div>
+                        <div class="content-item answer">
+                            <div class="content-label">✅ Setuju</div>
+                            <div class="hanzi">好啊！</div>
+                            <div class="pinyin">Hǎo a!</div>
+                            <div class="translation">Tentu!</div>
+                            <div class="pronunciation">Baca: Hao a!</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-hint">👆 Klik untuk flip</div>
+            </div>
+
+            <!-- Card 6 -->
+            <div class="card" onclick="flipCard(this)">
+                <div>
+                    <div class="card-number">6️⃣</div>
+                    <div class="card-title">Gombalan Tatap Muka</div>
+                    <div class="card-content">
+                        <div class="content-item">
+                            <div class="content-label">😏 Pembuka</div>
+                            <div class="hanzi">你脸上有点东西。</div>
+                            <div class="pinyin">Nǐ liǎnshang yǒu diǎn dōngxi.</div>
+                            <div class="translation">Ada sesuatu di wajahmu.</div>
+                            <div class="pronunciation">Baca: Ni lien-shang yo tien tung-si.</div>
+                        </div>
+                        <div class="content-item">
+                            <div class="content-label">❓ Respon</div>
+                            <div class="hanzi">什么东西？</div>
+                            <div class="pinyin">Shénme dōngxi?</div>
+                            <div class="translation">Apa itu?</div>
+                            <div class="pronunciation">Baca: Shen-me tung-si?</div>
+                        </div>
+                        <div class="content-item example">
+                            <div class="content-label">💘 Punchline</div>
+                            <div class="hanzi">有点漂亮。</div>
+                            <div class="pinyin">Yǒu diǎn piàoliang.</div>
+                            <div class="translation">Ada cantik-cantiknya.</div>
+                            <div class="pronunciation">Baca: Yo tien phiao-liang.</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-hint">👆 Klik untuk flip</div>
+            </div>
+
+            <!-- Card 7 -->
+            <div class="card" onclick="flipCard(this)">
+                <div>
+                    <div class="card-number">7️⃣</div>
+                    <div class="card-title">Gombalan Chat</div>
+                    <div class="card-content">
+                        <div class="content-item">
+                            <div class="content-label">😏 Pembuka Chat</div>
+                            <div class="hanzi">Hey，我知道你在哪里。</div>
+                            <div class="pinyin">Hey, wǒ zhīdào nǐ zài nǎlǐ.</div>
+                            <div class="translation">Hei, aku tau kamu lagi di mana.</div>
+                            <div class="pronunciation">Baca: Hei, wo ce-tao ni cai na-li.</div>
+                        </div>
+                        <div class="content-item">
+                            <div class="content-label">❓ Respon</div>
+                            <div class="hanzi">在哪里？</div>
+                            <div class="pinyin">Zài nǎlǐ?</div>
+                            <div class="translation">Di mana?</div>
+                            <div class="pronunciation">Baca: Cai na-li?</div>
+                        </div>
+                        <div class="content-item example">
+                            <div class="content-label">💘 Punchline</div>
+                            <div class="hanzi">在我的心里。</div>
+                            <div class="pinyin">Zài wǒ de xīn lǐ.</div>
+                            <div class="translation">Di dalam hatiku.</div>
+                            <div class="pronunciation">Baca: Cai wo te sin li.</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-hint">👆 Klik untuk flip</div>
+            </div>
+
+            <!-- Card 8 -->
+            <div class="card" onclick="flipCard(this)">
+                <div>
+                    <div class="card-number">8️⃣</div>
+                    <div class="card-title">Menghindar Saat Diajak Berbahasa</div>
+                    <div class="card-content">
+                        <div class="content-item">
+                            <div class="content-label">😲 Pertanyaan</div>
+                            <div class="hanzi">哇，你会讲华语？！</div>
+                            <div class="pinyin">Wa, nǐ huì jiǎng HuáYǔ?!</div>
+                            <div class="translation">Wow, kamu bisa Mandarin?!</div>
+                            <div class="pronunciation">Baca: Wa, ni huei ciang hua-ü?!</div>
+                        </div>
+                        <div class="content-item example">
+                            <div class="content-label">😅 Jawaban</div>
+                            <div class="hanzi">会一点点啦！</div>
+                            <div class="pinyin">Huì yī diǎndiǎn la!</div>
+                            <div class="translation">Bisa sedikit aja lah!</div>
+                            <div class="pronunciation">Baca: Huei i tien tien la!</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="flip-hint">👆 Klik untuk flip</div>
+            </div>
+        </div>
+
+        <!-- Lagu Section -->
+        <div class="song-section">
+            <div class="song-title">🎵 Wǒmen bù yíyàng (我们不一样)</div>
+            <div class="song-artist">Kita Berbeda — Penyanyi: Da Zhuang</div>
+
+            <div class="lyric-line">
+                <div class="lyric-hanzi">我们不一样，</div>
+                <div class="lyric-pinyin">Wǒmen bù yíyàng,</div>
+                <div class="lyric-pronunciation">Wo-men pu i-yang,</div>
+                <div class="lyric-translation">Kita berbeda,</div>
+            </div>
+
+            <div class="lyric-line">
+                <div class="lyric-hanzi">每个人都有不同的境遇，</div>
+                <div class="lyric-pinyin">Měi gè rén dōu yǒu bùtóng de jìngyù.</div>
+                <div class="lyric-pronunciation">Mei ke ren tou yo pu-thung te cing-ü.</div>
+                <div class="lyric-translation">Tiap orang punya pengalaman yang berbeda.</div>
+            </div>
+
+            <div class="lyric-line">
+                <div class="lyric-hanzi">我们在这里，</div>
+                <div class="lyric-pinyin">Wǒmen zài zhèlǐ,</div>
+                <div class="lyric-pronunciation">Wo-men cai ce-li,</div>
+                <div class="lyric-translation">Kita di sini,</div>
+            </div>
+
+            <div class="lyric-line">
+                <div class="lyric-hanzi">在这里等你。</div>
+                <div class="lyric-pinyin">Zài zhèlǐ děng nǐ.</div>
+                <div class="lyric-pronunciation">Cai ce-li teng ni.</div>
+                <div class="lyric-translation">Menantimu di sini.</div>
+            </div>
+        </div>
+
+        <div class="controls print-btn">
+            <button class="btn btn-primary" onclick="window.print()">🖨️ Print Halaman Ini</button>
+        </div>
+
+        <div class="footer">
+            <p>KKID AMC 1.0 Handout — Percakapan Mandarin Sehari-hari</p>
+            <p style="margin-top: 8px; opacity: 0.7;">💡 Tip: Klik kartu untuk flip, gunakan tombol di atas untuk acak atau print!</p>
+        </div>
+    </div>
+
+    <script>
+        function flipCard(card) {
+            card.style.transform = card.style.transform === 'rotateY(180deg)' ? 'rotateY(0deg)' : 'rotateY(180deg)';
+            card.style.transition = 'transform 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55)';
+        }
+
+        function shuffleCards() {
+            const grid = document.querySelector('.cards-grid');
+            const cards = [...grid.children];
+            for (let i = cards.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [cards[i], cards[j]] = [cards[j], cards[i]];
+            }
+            cards.forEach(card => grid.appendChild(card));
+        }
+
+        function toggleAllFlip() {
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                card.style.transform = card.style.transform === 'rotateY(180deg)' ? 'rotateY(0deg)' : 'rotateY(180deg)';
+                card.style.transition = 'transform 0.6s cubic-bezier(0.68, -0.55, 0.265, 1.55)';
+            });
+        }
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.key === ' ') {
+                e.preventDefault();
+                shuffleCards();
+            }
+            if (e.key === 'f' || e.key === 'F') {
+                e.preventDefault();
+                toggleAllFlip();
+            }
+        });
+    </script>
+</body>
+</html>
